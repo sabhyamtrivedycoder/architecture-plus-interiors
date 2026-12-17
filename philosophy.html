@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pancha-Tatva Philosophy | Architecture Plus Interiors (A.I)</title>
+  <meta name="description" content="Our architectural philosophy rooted in the five natural elements: Bhoomi, Neer, Agni, Vayu, and Gagan. Practicing in Gurugram since 2000.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/ai-logo.webp" alt="Architecture Plus Interiors Logo" class="brand-mark" width="38" height="39">
+        <span class="brand-copy">
+          <span class="brand-title">Architecture Plus Interiors</span>
+          <span class="brand-meta">A.I · Est. 2000 · DLF Phase 1, Gurugram</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary Navigation">
+        <a href="index.html">Overview</a>
+        <a href="works.html">Works</a>
+        <a href="philosophy.html" class="active">Philosophy</a>
+        <a href="studios.html">Studios</a>
+        <a href="awards.html">Awards</a>
+      </nav>
+
+      <a href="contact.html" class="nav-action">Consult Studio</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap page-hero-grid">
+        <div>
+          <span class="kicker">Design Philosophy · Pancha-Tatva</span>
+          <h1 class="hero-title">Grounded in the <em>five elements</em> since 2000.</h1>
+        </div>
+        <p class="page-hero-lead">
+          Harmonizing Bhoomi, Neer, Agni, Vayu, and Gagan—blending Indian spatial intuition with global materiality and disciplined construction detailing.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-warm">
+      <div class="wrap philosophy-split">
+        <div class="philosophy-photo">
+          <img src="assets/founders.webp" alt="Double-Height Glass Pavilion Interior in Timber and Stone" width="736" height="875">
+          <p class="philosophy-caption">Double-height forest glazing, raw basalt stone, and warm timber joinery</p>
+        </div>
+
+        <div>
+          <span class="kicker">26+ Years of Craft</span>
+          <h2 class="section-title">Balanced environments engineered for modern Indian living.</h2>
+          <p style="margin-top:1.25rem;color:var(--ink-soft);font-size:1.02rem;line-height:1.75;">
+            True luxury is never ornamental excess. Every villa, penthouse, and workspace is oriented around solar paths, natural cross-ventilation, tactile stone, and calm visual sightlines that endure decades beyond fleeting trends.
+          </p>
+
+          <div class="elements-table">
+            <div class="element-row">
+              <span class="el-num">01</span>
+              <span class="el-name">Bhoomi · Earth</span>
+              <span class="el-text">Tactile marble, travertine stone veneers, and grounded structural plinths.</span>
+            </div>
+            <div class="element-row">
+              <span class="el-num">02</span>
+              <span class="el-name">Neer · Water</span>
+              <span class="el-text">Infinity lap pools, courtyard reflection basins, and evaporative micro-cooling.</span>
+            </div>
+            <div class="element-row">
+              <span class="el-num">03</span>
+              <span class="el-name">Agni · Fire &amp; Light</span>
+              <span class="el-text">Award-winning indoor lighting scenes sculpting material grain after dusk.</span>
+            </div>
+            <div class="element-row">
+              <span class="el-num">04</span>
+              <span class="el-name">Vayu · Air</span>
+              <span class="el-text">Open pavilion spans, perforated CNC metal screens, and shaded verandahs.</span>
+            </div>
+            <div class="element-row">
+              <span class="el-num">05</span>
+              <span class="el-name">Gagan · Sky</span>
+              <span class="el-text">Double-height glazed atriums, sky-lit stairwells, and expansive roof terraces.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="maquette-section" style="background:var(--paper);">
+      <div class="wrap maquette-split">
+        <div class="maquette-stage">
+          <div class="maquette-top-meta">
+            <span>Physical Daylight Study · Scale 1:100</span>
+            <span id="sun-time-readout">13:30 Zenith Light</span>
+          </div>
+          <canvas id="maquette-3d-canvas" width="680" height="430" aria-label="Interactive Sunlit 3D Architectural Maquette"></canvas>
+          <div class="maquette-controls">
+            <div class="sun-control">
+              <label for="sun-hour-slider">Sun &amp; Light</label>
+              <input type="range" id="sun-hour-slider" class="sun-slider" min="0" max="100" value="32">
+            </div>
+            <div class="sun-presets">
+              <button type="button" class="sun-btn" data-sun="12">Morning</button>
+              <button type="button" class="sun-btn active" data-sun="32">Noon</button>
+              <button type="button" class="sun-btn" data-sun="72">Sunset</button>
+              <button type="button" class="sun-btn" data-sun="96">Dusk Lights</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="maquette-copy">
+          <span class="kicker">Interactive Daylight Test</span>
+          <h2 class="section-title">Site Orientation &amp; Warm Dusk Reveal</h2>
+          <p class="section-sub">
+            Orbit the pavilion volume and move the sun slider from morning shadows to evening illumination to observe how cantilevered overhangs protect interiors from harsh NCR summer glare while celebrating evening ambience.
+          </p>
+          <div style="margin-top:0.5rem;">
+            <a href="contact.html" class="btn-ink">Book a Site Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Architecture Plus Interiors (A.I) · Est. 2000 · DLF Phase 1, Gurugram</span>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Overview</a>
+        <a href="works.html">Works</a>
+        <a href="studios.html">Studios</a>
+        <a href="awards.html">Awards</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="https://sabhyamtrivedycoder.github.io/Shunya.exe/" target="_blank" rel="noopener noreferrer" class="footer-credit">
+        Concept Architecture by shunya.exe -&gt;
+      </a>
+    </div>
+  </footer>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

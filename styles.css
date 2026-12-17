@@ -57,14 +57,14 @@ button {
   padding: 0 3vw;
 }
 
-/* Header: Minimal Swiss Architectural Grid */
+/* Header */
 .topbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 90;
-  background: rgba(247, 245, 240, 0.92);
+  background: rgba(247, 245, 240, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
@@ -89,6 +89,7 @@ button {
   height: 38px;
   object-fit: cover;
   border: 1px solid var(--rule-strong);
+  flex-shrink: 0;
 }
 
 .brand-copy {
@@ -98,7 +99,7 @@ button {
 
 .brand-title {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.05;
@@ -116,7 +117,7 @@ button {
 .nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .nav a {
@@ -124,11 +125,15 @@ button {
   font-weight: 500;
   letter-spacing: 0.03em;
   color: var(--ink-soft);
-  transition: color 0.2s ease;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a.active {
   color: var(--ink);
+  border-bottom-color: var(--crimson);
 }
 
 .nav-action {
@@ -140,10 +145,12 @@ button {
   background: var(--ink);
   color: var(--paper);
   border: 1px solid var(--ink);
-  transition: background 0.25s ease, color 0.25s ease;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
 }
 
-.nav-action:hover {
+.nav-action:hover,
+.nav-action.active {
   background: var(--crimson);
   border-color: var(--crimson);
 }
@@ -157,23 +164,10 @@ button {
   font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--ink);
+  flex-shrink: 0;
 }
 
-/* Hero: Architectural Monograph Spread */
-.hero {
-  padding-top: 110px;
-  padding-bottom: 56px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.hero-header-row {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 3rem;
-  align-items: end;
-  margin-bottom: 2.75rem;
-}
-
+/* Shared Typography & Buttons */
 .kicker {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -181,12 +175,12 @@ button {
   text-transform: uppercase;
   color: var(--crimson);
   display: inline-block;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.2vw, 5.6rem);
+  font-size: clamp(3rem, 6vw, 5.4rem);
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.025em;
@@ -199,24 +193,23 @@ button {
   color: var(--bronze);
 }
 
-.hero-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding-bottom: 0.35rem;
+.page-hero {
+  padding: 126px 0 64px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
 }
 
-.hero-copy {
-  font-size: 0.98rem;
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 3rem;
+  align-items: end;
+}
+
+.page-hero-lead {
+  font-size: 1.02rem;
   color: var(--ink-soft);
-  line-height: 1.65;
-}
-
-.hero-cta-row {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  line-height: 1.68;
 }
 
 .btn-ink {
@@ -252,11 +245,45 @@ button {
   border-bottom-color: var(--crimson);
 }
 
-/* Hero Full-Bleed Architectural Plate + Interactive Elevation Strip */
+/* Home Hero */
+.hero {
+  padding-top: 110px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-header-row {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-bottom: 0.35rem;
+}
+
+.hero-copy {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
 .hero-plate-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8.2;
+  aspect-ratio: 16 / 8.1;
   overflow: hidden;
   background: var(--paper-warm);
   border: 1px solid var(--rule);
@@ -266,7 +293,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-plate-bar {
@@ -307,7 +334,7 @@ button {
   border-color: var(--ink);
 }
 
-/* Architectural Ledger Bar (Clean Factual Facts — Zero Fake 0s) */
+/* Ledger Band */
 .ledger-band {
   background: var(--paper-warm);
   border-bottom: 1px solid var(--rule);
@@ -348,7 +375,134 @@ button {
   color: var(--ink-soft);
 }
 
-/* Section Foundations */
+/* Realistic Sunlit Architectural 3D Maquette Scale Model Stage */
+.maquette-section {
+  padding: 80px 0;
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--rule);
+}
+
+.maquette-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.maquette-stage {
+  background: linear-gradient(180deg, #eae4d9 0%, #ded7c9 100%);
+  border: 1px solid var(--rule-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.maquette-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid rgba(20, 20, 19, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+#maquette-3d-canvas {
+  width: 100%;
+  height: 430px;
+  display: block;
+  cursor: grab;
+}
+
+#maquette-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.maquette-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.sun-control {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 240px;
+}
+
+.sun-control label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sun-slider {
+  flex: 1;
+  accent-color: var(--crimson);
+  cursor: pointer;
+}
+
+.sun-presets {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sun-btn {
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-soft);
+}
+
+.sun-btn.active,
+.sun-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.maquette-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.maquette-materials {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: 0.5rem;
+}
+
+.mat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.88rem;
+}
+
+.mat-row span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Sections */
 .section {
   padding: 88px 0;
   border-bottom: 1px solid var(--rule);
@@ -378,12 +532,12 @@ button {
 }
 
 .section-sub {
-  max-width: 430px;
+  max-width: 440px;
   font-size: 0.96rem;
   color: var(--ink-soft);
 }
 
-/* Built Portfolio: Sharp Asymmetric Editorial Plates with Dual Image Hover Reveal */
+/* Works Asymmetric Gallery */
 .filter-bar {
   display: flex;
   gap: 1.25rem;
@@ -505,17 +659,60 @@ button {
   line-height: 1.55;
 }
 
-/* Pancha-Tatva Editorial Philosophy */
-.philosophy-split {
+/* Home Overview 4-Card Index linking to dedicated subpages */
+.directory-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 4.5rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
 }
 
-.philosophy-photo {
-  position: sticky;
-  top: 104px;
+.directory-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.directory-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.directory-card img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+
+.directory-card-body {
+  padding: 1.75rem 2rem 2rem;
+}
+
+.directory-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.directory-card-body p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.25rem;
+}
+
+/* Philosophy & Disciplines */
+.philosophy-split,
+.disciplines-layout,
+.consult-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 4rem;
+  align-items: start;
 }
 
 .philosophy-photo img {
@@ -564,14 +761,6 @@ button {
 .el-text {
   font-size: 0.92rem;
   color: var(--ink-soft);
-}
-
-/* Integrated Capabilities */
-.disciplines-layout {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 4rem;
-  align-items: center;
 }
 
 .discipline-list {
@@ -650,7 +839,7 @@ button {
   line-height: 1.68;
 }
 
-/* Awards Index Table */
+/* Awards */
 .awards-ledger {
   border-top: 1px solid var(--rule-strong);
 }
@@ -685,14 +874,7 @@ button {
   color: var(--ink-soft);
 }
 
-/* Studio Consultation & Office Ledger */
-.consult-split {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 4rem;
-  align-items: start;
-}
-
+/* Consultation & Studio Form */
 .brief-panel {
   background: var(--white);
   border: 1px solid var(--rule);
@@ -800,7 +982,15 @@ button {
   color: var(--crimson);
 }
 
-/* Case Study Modal */
+.map-frame {
+  width: 100%;
+  height: 290px;
+  border: 1px solid var(--rule-strong);
+  margin-top: 1.5rem;
+  filter: grayscale(35%) contrast(1.04);
+}
+
+/* Modal */
 .modal {
   position: fixed;
   inset: 0;
@@ -877,6 +1067,15 @@ button {
   color: var(--ink-soft);
 }
 
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
 .footer-credit {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -888,9 +1087,10 @@ button {
   color: var(--crimson);
 }
 
-/* Responsive */
 @media (max-width: 980px) {
   .hero-header-row,
+  .page-hero-grid,
+  .maquette-split,
   .philosophy-split,
   .disciplines-layout,
   .consult-split,
@@ -898,8 +1098,8 @@ button {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
-  .philosophy-photo {
-    position: static;
+  .directory-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   .portfolio-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -932,7 +1132,6 @@ button {
   }
   .menu-toggle {
     display: inline-block;
-    flex-shrink: 0;
   }
   .brand-title {
     font-size: 1.08rem;
@@ -940,14 +1139,6 @@ button {
   .brand-meta {
     font-size: 0.56rem;
     letter-spacing: 0.08em;
-  }
-  .work-info {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-  }
-  .work-loc {
-    white-space: normal;
   }
   .nav.open {
     display: flex;
@@ -969,6 +1160,17 @@ button {
   .modal-photos,
   .element-row {
     grid-template-columns: 1fr;
+  }
+  .work-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .work-loc {
+    white-space: normal;
+  }
+  #maquette-3d-canvas {
+    height: 320px;
   }
   .ledger-grid {
     grid-template-columns: 1fr;
